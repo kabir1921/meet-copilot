@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Meet Copilot</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="title-row">
+        <span class="dot" id="indicator-dot"></span>
+        <h1>Meet Copilot</h1>
+      </div>
+      <p class="status-line" id="status-line">Not capturing</p>
+      <p class="warning-banner">
+        Heads up: this panel can be visible to others if you share your browser window or entire screen.
+      </p>
+    </header>
+
+    <section id="setup-panel" class="panel">
+      <h2>Start a session</h2>
+      <label class="field">
+        Client (for scoping local reference material)
+        <select id="client-select">
+          <option value="">None / general</option>
+          <option value="acme">Acme</option>
+          <option value="globex">Globex</option>
+        </select>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="strict-mode-checkbox" />
+        Strict mode (forces Gemini Live Assist off entirely for this session)
+      </label>
+      <label class="checkbox-row required">
+        <input type="checkbox" id="consent-transcription-checkbox" />
+        I confirm everyone on this call has agreed to this transcription.
+      </label>
+      <button id="start-button" disabled>Start capture</button>
+
+      <details class="settings-details">
+        <summary>Connection settings</summary>
+        <label class="field">
+          Local service auth token
+          <input type="text" id="auth-token-input" placeholder="Paste the token printed when the service started" />
+        </label>
+        <p class="hint">
+          Found in the terminal where you ran the local service, or in
+          <code>~/Library/Application Support/MeetCopilot/auth_token</code>.
+        </p>
+      </details>
+    </section>
+
+    <section id="live-panel" class="panel hidden">
+      <div class="controls-row">
+        <button id="pause-button">Pause</button>
+        <button id="resume-button" class="hidden">Resume</button>
+        <button id="stop-button" class="danger">Stop</button>
+      </div>
+
+      <div class="controls-row">
+        <button id="answer-last-question-button">Answer last question (⌃⇧A)</button>
+      </div>
+
+      <form id="manual-question-form" class="controls-row">
+        <input type="text" id="manual-question-input" placeholder="Type a question to answer..." />
+        <button type="submit">Ask</button>
+      </form>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="auto-suggest-checkbox" />
+        Automatically show suggestions after a pause (opt-in)
+      </label>
+
+      <div class="gemini-box">
+        <label class="checkbox-row">
+          <input type="checkbox" id="gemini-toggle-checkbox" />
+          Gemini Live Assist (opt-in, external, per meeting)
+        </label>
+        <div id="gemini-disclosure" class="disclosure hidden">
+          <p id="gemini-disclosure-text"></p>
+          <label class="checkbox-row required">
+            <input type="checkbox" id="gemini-consent-checkbox" />
+            Everyone on this call has agreed to this transcription AND to using Gemini this way.
+          </label>
+          <button id="gemini-confirm-button">Confirm and enable</button>
+        </div>
+        <p id="gemini-state-line" class="hint">Off - nothing is sent anywhere beyond this Mac.</p>
+      </div>
+
+      <div class="answer-card" id="answer-card">
+        <p class="placeholder">No answer yet.</p>
+      </div>
+
+      <h2>Transcript</h2>
+      <div class="transcript" id="transcript"></div>
+
+      <div class="controls-row">
+        <button id="export-button">Export session</button>
+        <button id="delete-button" class="danger">Delete transcript</button>
+      </div>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
