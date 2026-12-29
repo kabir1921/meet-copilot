@@ -1,0 +1,30 @@
+{
+  "name": "meet-copilot-service",
+  "version": "0.1.0",
+  "description": "Local-only macOS service for the Meet Copilot Chrome extension. Binds to 127.0.0.1 only.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "start:fixture": "MEET_COPILOT_MODE=fixture tsx src/index.ts",
+    "start:live": "MEET_COPILOT_MODE=live WHISPER_CPP_BIN=${WHISPER_CPP_BIN:-/opt/homebrew/bin/whisper-server} WHISPER_CPP_MODEL=${WHISPER_CPP_MODEL:-./vendor/models/ggml-base.en.bin} tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "pdf-parse": "^1.1.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.14.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
