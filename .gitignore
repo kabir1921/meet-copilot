@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Secrets - never commit the Gemini key or auth token
+service/secrets.env
+service/.data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# whisper.cpp binary/models if vendored locally
+service/vendor/whisper.cpp/
+service/vendor/models/
